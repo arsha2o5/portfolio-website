@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Arsen's Portfolio</title>
+    </head>
+    <body>
+        <div class="intersection-checker"></div>
+        <header>
+            <div class="logo">AH</div>
+            <div class="navBar">
+                <button>Intro</button>
+                <button>Projects</button>
+                <button>Experience</button>
+                <button>Contact</button>
+            </div>
+        </header>
+        <section class="frontPage">
+            <div class="profileSection">
+                <img class="profile" src="Images/Profile_Picture.jpg" alt="Arsen Harutyunyan profile picture">
+                <div class="information">       
+                    <div class="name">Arsen</div>
+                    <div class="surname">Harutyunyan</div>
+                    <div class="portfolioTLDR">Presenation of my personal projects in software development</div>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- Projects slider -->
+        <section class="projects" aria-label="Projects slider">
+            <div class="project-wrapper" id="0">
+                <div class="guide-circle-marker"></div>
+                <article class="project">
+                    <div class="project-text-content">
+                        <h3 class="proj-title">AI Chat-Bot</h3>
+                        <div class="proj-meta">2025 • Python, APIs • Flask</div>
+                        <p class="proj-excerpt">A short description of project one. It demonstrates X, Y and Z.</p>
+                        <a class="read-more" href="project1.html">Read more</a>
+                    </div>
+                    <div class="image">
+                        <img src="Images/Chat_bot.png" alt="Screenshot of AI Chat-Bot project">
+                    </div>
+                </article>
+            </div>
+            <div class="project-wrapper" id="1">
+                <article class="project">
+                    <div class="project-text-content">
+                        <h3 class="proj-title">AI Chat-Bot</h3>
+                        <div class="proj-meta">2025 • Python, APIs • Flask</div>
+                        <p class="proj-excerpt">A short description of project one. It demonstrates X, Y and Z.</p>
+                        <a class="read-more" href="project1.html">Read more</a>
+                    </div>
+                    <div class="image">
+                        <img src="Images/Chat_bot.png" alt="Screenshot of AI Chat-Bot project">
+                    </div>
+                </article>
+                <div class="guide-circle-marker"></div>
+            </div>
+            <div class="project-wrapper" id="2">
+                <div class="guide-circle-marker"></div>
+                <article class="project">
+                    <div class="project-text-content">
+                        <h3 class="proj-title">AI Chat-Bot</h3>
+                        <div class="proj-meta">2025 • Python, APIs • Flask</div>
+                        <p class="proj-excerpt">A short description of project one. It demonstrates X, Y and Z.</p>
+                        <a class="read-more" href="project1.html">Read more</a>
+                    </div>
+                    <div class="image">
+                        <img src="Images/Chat_bot.png" alt="Screenshot of AI Chat-Bot project">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact section -->
+        <section id="contact" class="contact-section" aria-label="Contact me">  
+            <div class="contact-wrapper">
+                <h2>Contact Me</h2>
+                <form id="contactForm">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+
+                    <button type="submit">Send message</button>
+                </form>
+            </div>
+        </section>
+
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,268 @@
+:root{
+    /* Neutral base + orange & purple accents (RGBA values) */
+    --bg: rgba(71,71,71,1); /* dark neutral background */
+    --panel: rgba(0,0,0,0.45);
+    --muted: rgba(255,255,255,0.8);
+    --accent-orange: rgb(58, 40, 18);
+    --accent-purple: rgb(45, 34, 69);
+    --accent-orange-opaque: rgba(190, 108, 15, 0.399);
+    --accent-purple-opaque: rgba(57, 45, 89, 0.71);
+    --control-bg: rgb(0, 0, 0);
+    --text: rgba(255,255,255,1);
+}
+
+*{
+    color: var(--text);
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 200vh;
+    background: linear-gradient(90deg, var(--accent-orange), var(--accent-purple));
+    
+    
+}
+.intersection-checker{
+    position: fixed;
+    top: 35%;
+    width: 100%;
+    height: 400px;
+    background: rgba(255, 0, 0, 0.296);
+    z-index: 1500;
+}
+/* Header */
+.header, header{
+    position: fixed;
+    /* backdrop-filter: blur(15px); */
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    padding: 10px 0 0 0;
+    align-items: center;
+    justify-content: space-between;
+    /* border-bottom: 5px solid rgba(200, 144, 23, 0.467); */
+    z-index: 1000; /* ensure header is above other content */
+}
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 150px;
+    color: white;
+}
+.navBar{
+    display: flex;
+    gap: 16px;
+    min-width: 350px;
+    justify-content: space-between;
+    right: 0;
+    margin: 0 100px 0 0;
+}
+.navBar button{
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0);
+    border: 0;
+    transition: background-color 0.2s ease-out;
+
+}
+.navBar button:hover{
+    background-color: rgba(137, 89, 34, 0.46);
+    cursor: pointer;
+}
+
+.frontPage{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+/* Profile Section */
+.profileSection{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 35px 16px 35px;
+}
+.profile{
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid rgb(143, 15, 186);
+    object-position: 10% 60%; /* adjust to change crop */
+    flex-shrink: 0; /* keep image from shrinking */
+}
+/* Information */
+.information{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* align text to the left when side-by-side */
+    justify-content: center;
+    height: auto;
+    width: 100%;
+    max-width: 520px; /* limit width when side-by-side */
+    margin: 0 16px; /* horizontal spacing from the image */
+}
+.name{
+    font-size: 80px;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+}
+.surname{
+    font-size: 80px;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+}
+.portfolioTLDR{
+    font-size: 30px;
+    margin: 0;
+    padding: 20px 0;
+}
+/* Responsive: stack image above info on small screens */
+@media (max-width: 850px) {
+    .profileSection{
+        flex-direction: column;
+        padding: 24px 12px;
+    }
+    .information{
+        align-items: center; /* center text under the image on mobile */
+        text-align: center;
+        margin: 12px 0 0 0;
+    }
+}
+
+/* Projects slider styles */
+.projects{
+    display: grid;
+    gap: 200px;
+    max-width: 100%;
+    width: 1300px;
+    margin: 40px auto;
+    padding: 20px 60px;
+    transition: transform 0.35s ease;
+}
+.project-wrapper{
+    display: flex;
+    justify-content: end;
+    width: 100%;
+}
+.guide-circle-marker{
+    display: flex;
+    justify-self: center;
+    align-self: center;
+    width: 60px;
+    height: 60px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin: 0 100px;
+}
+.project{
+    max-width: 80%;
+    /* width: 1000px; */
+    display: flex;
+    justify-content: space-between;
+    height: 50vh;
+    box-sizing: border-box;
+    padding: 24px;
+    background: linear-gradient(180deg, var(--panel), rgba(0,0,0,0.25));
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease;
+    gap: 60px;
+} 
+.project-wrapper:nth-child(2){
+    justify-content: start;
+}
+.project-text-content{
+    max-width: 45%;
+    position: relative;
+}
+.proj-title{
+    margin: 25px 0 8px 0;
+    font-size: 38px;
+}
+.proj-meta{
+    font-size: 24px;
+    opacity: 0.8;
+    margin-bottom: 50px;
+}
+.proj-excerpt{
+    font-size: 20px;
+    margin: 0 0 16px 0;
+}
+.read-more{
+    color: white;
+    text-decoration: underline;
+    position: absolute;
+    bottom: 25px;
+}
+.image{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.image img{
+    max-width: 400px;
+    max-height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease;
+}
+
+
+/* Contact section */
+.contact-section{
+    width: 100%;
+    padding: 40px 0px;
+}
+.contact-wrapper{
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--panel);
+    padding: 28px;
+    border-radius: 8px;
+}
+.contact-wrapper h2{
+    margin: 0 0 12px 0;
+}
+.contact-wrapper label{
+    display: block;
+    margin: 12px 0 6px 0;
+}
+.contact-wrapper input,
+.contact-wrapper textarea{
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    color: var(--text);
+}
+.contact-wrapper button{
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    /* background: linear-gradient(90deg, var(--accent-orange), var(--accent-purple)); */
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px){
+    .contact-wrapper{padding: 18px}
+}
+
